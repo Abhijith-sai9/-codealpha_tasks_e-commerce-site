@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Tags -->
+  <title>MegaKart | India's Premium Tech & Lifestyle Store</title>
+  <meta name="description" content="Discover India's finest selection of premium mechanical keyboards, audiophile studio gear, custom gaming accessories, and smartwatch chronographs at MegaKart.">
+  <meta name="keywords" content="e-commerce, premium tech India, mechanical keyboards, headphones, smartwatch, Flipkart style, MegaKart">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- --- HEADER NAVIGATION (Flipkart-Style) --- -->
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo">
+        Mega<span style="color: #FFE500;">Kart</span><span class="logo-dot"></span>
+      </a>
+      
+      <!-- Central Dynamic Search Bar -->
+      <div class="search-container">
+        <input type="text" id="global-search" placeholder="Search for premium products, brands and more..." aria-label="Search">
+        <button id="search-btn" aria-label="Search Submit">🔍</button>
+      </div>
+      
+      <div class="header-actions">
+        <!-- User Status / Auth Menu -->
+        <div id="user-navbar-section">
+          <!-- Populated dynamically by auth.js -->
+          <a href="/auth.html" class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size: 0.9rem; font-weight: 700; color: #2874F0; border-radius: 2px;">Login</a>
+        </div>
+        
+        <!-- Cart Toggle Trigger -->
+        <button id="cart-toggle" class="icon-btn" aria-label="Open Shopping Cart" style="display: flex; gap: 0.3rem; width: auto; padding: 0 0.8rem;">
+          🛒 <span style="font-weight: 700; font-size: 0.9rem; margin-top: 1px;">Cart</span>
+          <span id="cart-badge" class="badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main class="container">
+    
+    <!-- Circular Categories Navigation Strip (Highly Popular in India) -->
+    <section class="category-strip">
+      <div class="category-item active" data-category="">
+        <div class="cat-circle">🌐</div>
+        <span>All Offers</span>
+      </div>
+      <div class="category-item" data-category="Keyboards">
+        <div class="cat-circle">⌨️</div>
+        <span>Keyboards</span>
+      </div>
+      <div class="category-item" data-category="Audio">
+        <div class="cat-circle">🎧</div>
+        <span>Audio Gear</span>
+      </div>
+      <div class="category-item" data-category="PC Accessories">
+        <div class="cat-circle">🖱️</div>
+        <span>Accessories</span>
+      </div>
+      <div class="category-item" data-category="Lighting">
+        <div class="cat-circle">💡</div>
+        <span>Smart Lights</span>
+      </div>
+      <div class="category-item" data-category="Smartwatches">
+        <div class="cat-circle">⌚</div>
+        <span>Smartwatches</span>
+      </div>
+    </section>
+    
+    <!-- MegaKart Festive Hero Banner Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">🇮🇳 MEGA TECH FESTIVAL IS LIVE!</span>
+        <h1 class="hero-title">Grand Deals on Premium Gadgets</h1>
+        <p class="hero-desc">Elevate your workspace with custom gasket keyboards, noise-canceling headphones, and luxury chronographs. Free delivery & 10-day replacement policies active!</p>
+        <a href="#products-grid" class="btn btn-primary" style="border-radius: 2px; font-weight: 700; padding: 0.8rem 2rem;">Shop All Deals</a>
+      </div>
+    </section>
+
+    <!-- Dynamic Products Grid -->
+    <section id="products-grid" class="product-grid">
+      <!-- Injected dynamically by shop.js -->
+    </section>
+
+    <!-- Dynamic Orders History Log -->
+    <section id="orders-section" style="margin-top: 5rem; display: none;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 700; border-bottom: 1px solid #E0E0E0; padding-bottom: 0.5rem;">
+        📦 Your Orders & Purchase History
+      </h2>
+      <div id="order-history-list">
+        <!-- Injected dynamically by auth.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- SLIDE OUT CART DRAWER --- -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-header-title">My Cart Items</h3>
+      <button id="cart-close" class="cart-close" aria-label="Close Cart" style="font-size: 1.25rem;">✕</button>
+    </div>
+    
+    <!-- Dynamic Cart List -->
+    <div id="drawer-cart-items" class="cart-items">
+      <!-- Injected dynamically by cart.js -->
+    </div>
+    
+    <!-- Subtotal Summary & CTA -->
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <span>Subtotal</span>
+        <span id="drawer-cart-total" class="cart-summary-total">₹0.00</span>
+      </div>
+      <a href="/checkout.html" id="drawer-checkout-btn" class="btn btn-primary" style="width: 100%; text-align: center; display: block; padding: 1rem; border-radius: 2px; font-weight: 700;" disabled>
+        Proceed to Checkout
+      </a>
+    </div>
+  </div>
+
+  <!-- --- TOAST SYSTEM CONTAINER --- -->
+  <div id="toast-container"></div>
+
+  <!-- --- SCRIPTS IMPORT --- -->
+  <script src="/js/cart.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/shop.js"></script>
+
+</body>
+</html>

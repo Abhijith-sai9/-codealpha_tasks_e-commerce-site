@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Account Access | MegaKart Premium</title>
+  <meta name="description" content="Secure login and user account registration gate.">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- --- HEADER NAVIGATION --- -->
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo">
+        MegaKart <span class="logo-dot"></span>
+      </a>
+      
+      <nav>
+        <a href="/" class="nav-link">Shop</a>
+        <a href="/#products-grid" class="nav-link">Collection</a>
+      </nav>
+      
+      <div class="header-actions">
+        <a href="/" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Back to Shop</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- AUTHENTICATION INTERFACE CARD --- -->
+  <main class="container">
+    <div class="auth-wrapper">
+      
+      <!-- Card Panel -->
+      <div class="auth-card">
+        
+        <!-- LOGIN STATE PANEL -->
+        <div id="login-panel">
+          <div class="auth-header">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Log in to your premium MegaKart account</p>
+          </div>
+          
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email" class="form-label">Email Address</label>
+              <input type="email" id="login-email" class="form-input" placeholder="you@megakart.io" required>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 2rem;">
+              <label for="login-password" class="form-label">Password</label>
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem; margin-bottom: 1.5rem;">
+              Sign In
+            </button>
+          </form>
+          
+          <div style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+            Don't have an account? 
+            <span class="auth-toggle-link" onclick="toggleAuthPanels(true)">Create one now</span>
+          </div>
+        </div>
+
+        <!-- REGISTRATION STATE PANEL -->
+        <div id="register-panel" style="display: none;">
+          <div class="auth-header">
+            <h1 class="auth-title">Establish Account</h1>
+            <p class="auth-subtitle">Join the futuristic tech & style circle</p>
+          </div>
+          
+          <form id="register-form">
+            <div class="form-group">
+              <label for="reg-name" class="form-label">Full Name</label>
+              <input type="text" id="reg-name" class="form-input" placeholder="Jane Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email" class="form-label">Email Address</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="jane@megakart.io" required>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 2rem;">
+              <label for="reg-password" class="form-label">Password (Min 6 Characters)</label>
+              <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required minlength="6">
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem; margin-bottom: 1.5rem;">
+              Create Free Account
+            </button>
+          </form>
+          
+          <div style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+            Already have an account? 
+            <span class="auth-toggle-link" onclick="toggleAuthPanels(false)">Sign in instead</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- --- TOAST SYSTEM CONTAINER --- -->
+  <div id="toast-container"></div>
+
+  <!-- --- JS CONTROLLERS --- -->
+  <script src="/js/cart.js"></script>
+  <script src="/js/auth.js"></script>
+  
+  <script>
+    // Local slider control between Panels
+    function toggleAuthPanels(showRegister) {
+      const loginPanel = document.getElementById('login-panel');
+      const registerPanel = document.getElementById('register-panel');
+      
+      if (showRegister) {
+        loginPanel.style.display = 'none';
+        registerPanel.style.display = 'block';
+      } else {
+        loginPanel.style.display = 'block';
+        registerPanel.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>

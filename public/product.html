@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Product Details | MegaKart Premium</title>
+  <meta name="description" content="Detailed technical specification and inventory catalog details for premium hardware.">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- --- HEADER NAVIGATION --- -->
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo">
+        MegaKart <span class="logo-dot"></span>
+      </a>
+      
+      <nav>
+        <a href="/" class="nav-link">Shop</a>
+        <a href="/#products-grid" class="nav-link">Collection</a>
+      </nav>
+      
+      <div class="header-actions">
+        <!-- User Status / Auth Menu -->
+        <div id="user-navbar-section">
+          <!-- Populated dynamically by auth.js -->
+          <a href="/auth.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">Sign In</a>
+        </div>
+        
+        <!-- Cart Toggle Trigger -->
+        <button id="cart-toggle" class="icon-btn" aria-label="Open Shopping Cart">
+          🛒
+          <span id="cart-badge" class="badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- MAIN CONTENT --- -->
+  <main class="container">
+    <div style="margin-bottom: 2rem;">
+      <a href="/" style="color: var(--text-secondary); display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; font-size: 0.95rem; transition: var(--transition-smooth);" onmouseover="this.style.color='var(--color-accent)'" onmouseout="this.style.color='var(--text-secondary)'">
+        ← Back to Catalog
+      </a>
+    </div>
+
+    <!-- Dynamic Product Specification Showcase -->
+    <section id="product-detail-view">
+      <!-- Injected dynamically by shop.js -->
+    </section>
+  </main>
+
+  <!-- --- SLIDE OUT CART DRAWER --- -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-header-title">Shopping Bag</h3>
+      <button id="cart-close" class="cart-close" aria-label="Close Cart" style="font-size: 1.25rem;">✕</button>
+    </div>
+    
+    <!-- Dynamic Cart List -->
+    <div id="drawer-cart-items" class="cart-items">
+      <!-- Injected dynamically by cart.js -->
+    </div>
+    
+    <!-- Subtotal Summary & CTA -->
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <span>Subtotal</span>
+        <span id="drawer-cart-total" class="cart-summary-total">₹0.00</span>
+      </div>
+      <a href="/checkout.html" id="drawer-checkout-btn" class="btn btn-primary" style="width: 100%; text-align: center; display: block; padding: 1rem;" disabled>
+        Proceed to Checkout
+      </a>
+    </div>
+  </div>
+
+  <!-- --- TOAST SYSTEM CONTAINER --- -->
+  <div id="toast-container"></div>
+
+  <!-- --- SCRIPTS IMPORT --- -->
+  <script src="/js/cart.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/shop.js"></script>
+
+</body>
+</html>
